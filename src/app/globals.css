@@ -1,0 +1,398 @@
+@import "tailwindcss";
+
+/* Dark mode is class-based (.dark on <html>) so the toggle and the saved choice always win over the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   Design tokens (CSS-first). Brand values come from the official Flyzan kit:
+   Blue #1882ff · Yellow #FFD54A · Amber #FFB300 · Orange #FF8A00 · Navy #1B283C
+   src/config/brand.ts references these as var(--color-*).
+--------------------------------------------------------------------------- */
+@theme {
+  /* Brand constants (never change between themes) */
+  --color-primary: #1882ff;
+  --color-primary-hover: #0f6be8;
+  --color-primary-strong: #1882ff; /* brand blue for text and links */
+  --color-secondary: #1b283c;
+  --color-accent: #ffd54a;
+  --color-accent-strong: #ffb300;
+  --color-warm: #ff8a00;
+  --color-gold: #e2b94a;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-hover: #1ebe5a;
+
+  /* Fixed dark brand surfaces (hero, feature panels, footer-in-dark) */
+  --color-surface-dark: #0c1626;
+  --color-surface-navy: #1b283c;
+
+  /* Theme-aware semantic tokens: values come from :root / .dark below */
+  --color-page: var(--t-page);
+  --color-alt: var(--t-alt);
+  --color-card: var(--t-card);
+  --color-fg: var(--t-fg);
+  --color-muted: var(--t-muted);
+  --color-line: var(--t-line);
+  --color-brand: var(--t-brand);
+  --color-brand-fg: var(--t-brand-fg);
+  --color-link: var(--t-link);
+  --color-header: var(--t-header);
+  --color-field: var(--t-field);
+
+  /* Legacy names kept so existing classes keep working, now theme-aware */
+  --color-surface-light: var(--t-alt);
+  --color-text-primary: var(--t-fg);
+  --color-text-muted: var(--t-muted);
+  --color-border: var(--t-line);
+  --color-border-dark: var(--t-line);
+
+  --breakpoint-xs: 30rem;
+  --radius-card: 1.25rem;
+  --shadow-float: var(--t-shadow-float);
+  --shadow-soft: var(--t-shadow-soft);
+}
+
+/* ---------------------------------------------------------------------------
+   Theme tokens. Light is the default; .dark (set on <html>) flips every token.
+   --t-fg is an RGB-friendly colour so Tailwind opacity modifiers (text-fg/60,
+   bg-fg/5, border-fg/10) work in both themes.
+--------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --t-page: #ffffff;
+  --t-alt: #f3f8fd;
+  --t-card: #ffffff;
+  --t-fg: #0f1b2d;
+  --t-muted: #52637c;
+  --t-line: #dbe6f2;
+  --t-brand: #1882ff;
+  --t-brand-fg: #ffffff;
+  --t-link: #1882ff;
+  --t-header: rgb(255 255 255 / 0.86);
+  --t-field: #ffffff;
+  --t-shadow-float: 0 18px 44px -20px rgb(15 40 80 / 0.28);
+  --t-shadow-soft: 0 1px 2px rgb(15 40 80 / 0.05), 0 8px 24px -14px rgb(15 40 80 / 0.16);
+}
+.dark {
+  color-scheme: dark;
+  --t-page: #0a1424;
+  --t-alt: #0e1b2e;
+  --t-card: #13233a;
+  --t-fg: #eef4fb;
+  --t-muted: #9db0c7;
+  --t-line: #243750;
+  --t-brand: #1882ff;
+  --t-brand-fg: #ffffff;
+  --t-link: #1882ff;
+  --t-header: rgb(10 20 36 / 0.88);
+  --t-field: #0e1b2e;
+  --t-shadow-float: 0 18px 50px -18px rgb(0 0 0 / 0.6);
+  --t-shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -14px rgb(0 0 0 / 0.5);
+}
+
+/* Fonts are wired by next/font in layout.tsx (variables --font-poppins). Swap the family there. */
+@theme inline {
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Sidebar geometry: driven by a data attribute on .app-shell, so content never overlaps. */
+.app-shell {
+  --sidebar-width: 0px;
+  --notice-h: 2rem; /* mobile announcement bar */
+  --header-h: 2.75rem; /* slim 44px header; page content is offset by this */
+}
+@media (min-width: 768px) {
+  .app-shell {
+    --sidebar-width: 72px;
+    --notice-h: 0px;
+  }
+  .app-shell[data-sidebar="expanded"] {
+    --sidebar-width: 224px;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+body {
+  background: var(--t-page);
+  color: var(--t-fg);
+  transition: background-color 0.25s ease, color 0.25s ease;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  min-height: 100dvh;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@utility container-x {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (min-width: 640px) {
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Prose for long-form content (policies, articles) */
+.prose-flyzan {
+  color: var(--t-fg);
+  line-height: 1.8;
+  font-size: 1.0625rem;
+}
+.prose-flyzan h2 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.6rem;
+  line-height: 1.3;
+  margin: 2.5rem 0 0.75rem;
+  color: var(--t-fg);
+  scroll-margin-top: 5rem;
+}
+.prose-flyzan p {
+  margin: 0 0 1.1rem;
+  max-width: 68ch;
+}
+.prose-flyzan ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+  margin: 0 0 1.25rem;
+  max-width: 68ch;
+}
+.prose-flyzan li {
+  margin: 0.35rem 0;
+}
+.prose-flyzan a {
+  color: var(--t-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anim-pop {
+  animation: fade-in-up 0.18s ease-out both;
+}
+
+@keyframes wa-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55); }
+  70% { box-shadow: 0 0 0 16px rgb(37 211 102 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0); }
+}
+@keyframes wa-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+.wa-fab { animation: wa-float 3.2s ease-in-out infinite, wa-pulse 2.6s ease-out infinite; }
+.wa-fab:hover { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Plane cursor (see components/effects/PlaneCursor.tsx). The class is only set for
+   mouse-like pointers without reduced motion, so touch and keyboard users are unaffected.
+--------------------------------------------------------------------------- */
+html.plane-cursor,
+html.plane-cursor * {
+  cursor: none !important;
+}
+html.plane-cursor :is(input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]), textarea, [contenteditable="true"]) {
+  cursor: text !important;
+}
+
+.plane-cursor-wrap {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  will-change: transform;
+}
+.plane-cursor-wrap[data-visible]:not([data-text]) { opacity: 1; }
+.plane-cursor-body {
+  position: absolute;
+  left: -13px;
+  top: -12px;
+  width: 26px;
+  height: 24px;
+  will-change: transform;
+}
+.plane-cursor-icon {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 5px rgb(6 34 58 / 0.35));
+  transition: transform 0.2s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.plane-cursor-wrap[data-hover] .plane-cursor-icon { transform: scale(1.3); }
+.plane-cursor-wrap[data-down] .plane-cursor-icon { transform: scale(0.8); }
+.plane-cursor-ring {
+  position: absolute;
+  left: -20px;
+  top: -20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-primary);
+  background: rgb(24 130 255 / 0.1);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.plane-cursor-wrap[data-hover] .plane-cursor-ring { opacity: 1; transform: scale(1); }
+
+/* Click: ring pulse + a plane flies one loop around the click point, drawing a dashed circle */
+.plane-burst {
+  position: fixed;
+  z-index: 9998;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.plane-burst-ring {
+  position: absolute;
+  left: -36px;
+  top: -36px;
+  width: 72px;
+  height: 72px;
+  border-radius: 9999px;
+  border: 2px solid var(--color-primary);
+  animation: burst-ring 0.6s ease-out both;
+}
+.plane-burst-trail {
+  position: absolute;
+  left: -32px;
+  top: -32px;
+  width: 64px;
+  height: 64px;
+  transform: rotate(-90deg);
+  animation: burst-trail 0.95s ease-in-out both;
+}
+.plane-burst-orbit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  animation: burst-orbit 0.85s cubic-bezier(0.45, 0.05, 0.3, 1) both;
+}
+.plane-burst-plane {
+  position: absolute;
+  left: -9px;
+  top: -8.5px;
+  width: 18px;
+  height: 17px;
+  transform: translateY(-26px) rotate(0deg);
+  filter: drop-shadow(0 2px 3px rgb(6 34 58 / 0.35));
+  animation: burst-fade 0.95s ease-in-out both;
+}
+@keyframes burst-ring {
+  from { transform: scale(0.2); opacity: 0.9; }
+  to { transform: scale(1); opacity: 0; }
+}
+@keyframes burst-trail {
+  0% { opacity: 0; stroke-dashoffset: 100; }
+  15% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes burst-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes burst-fade {
+  0% { opacity: 0; scale: 0.6; }
+  12% { opacity: 1; scale: 1; }
+  82% { opacity: 1; scale: 1; }
+  100% { opacity: 0; scale: 0.7; }
+}
+
+/* Scroll-to-top: arrow takes off */
+@keyframes fab-takeoff {
+  0% { transform: translateY(0); opacity: 1; }
+  45% { transform: translateY(-22px); opacity: 0; }
+  46% { transform: translateY(22px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.fab-takeoff { animation: fab-takeoff 0.6s cubic-bezier(0.4, 0, 0.2, 1) both; }
+
+/* Scroll reveal (see components/effects/RevealOnScroll.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.reveal-in { opacity: 1; transform: none; }
+.reveal :is(ul, ol, dl) > * {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 55ms + 80ms);
+}
+.reveal.reveal-in :is(ul, ol, dl) > * { opacity: 1; transform: none; }
+
+/* Main search menu: white panel with sky-blue buttons in BOTH themes. */
+.search-menu {
+  color-scheme: light;
+  --t-card: #ffffff; --color-card: #ffffff;
+  --t-field: #f7fafd; --color-field: #f7fafd;
+  --t-fg: #0f1b2d; --color-fg: #0f1b2d;
+  --t-muted: #52637c; --color-muted: #52637c;
+  --t-line: #dbe6f2; --color-line: #dbe6f2;
+  --t-link: #1882ff; --color-link: #1882ff;
+  --t-brand: #1882ff; --color-brand: #1882ff;
+  --t-brand-fg: #ffffff; --color-brand-fg: #ffffff;
+  color: #0f1b2d;
+}
+
+@keyframes tab-pop { 0% { transform: translateY(6px) scale(.7); } 60% { transform: translateY(-3px) scale(1.2); } 100% { transform: none; } }
+.tab-icon-pop { animation: tab-pop .45s ease-out; }
+@media (prefers-reduced-motion: reduce) { .tab-icon-pop { animation: none; } }
+
+/* Tint the space behind the floating header so inner pages show no white bar. */
+.content-wrap { background: linear-gradient(#e6f4fe, #e6f4fe) top / 100% calc(var(--header-h) + var(--notice-h)) no-repeat; }
+.dark .content-wrap { background-image: linear-gradient(#12263f, #12263f); }
+
+/* One-time welcome popup (src/components/intro/WelcomeIntro.tsx) */
+.intro-card { animation: intro-in .45s cubic-bezier(.2,.8,.2,1) both; }
+.intro-backdrop { animation: intro-fade .3s ease both; }
+@keyframes intro-in { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
