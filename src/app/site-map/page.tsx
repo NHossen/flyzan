@@ -8,6 +8,7 @@ import { hubPages, servicePages } from "@/data/services/catalog";
 import { applicationCountries } from "@/data/visa";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { itemListSchema } from "@/lib/seo/schema";
+import { staticPages } from "@/lib/static-pages";
 import { publishedTopics, titleCase, touristCountries } from "@/lib/tourist-visa";
 import { kindPath } from "@/lib/visa/content";
 
@@ -23,6 +24,7 @@ export default function SiteMapPage() {
   const groups: { title: string; links: { label: string; href: string }[] }[] = [
     { title: "Main sections", links: hubPages.map((h) => ({ label: h.label, href: h.path })) },
     { title: "Services", links: servicePages.map((s) => ({ label: s.label, href: s.path })) },
+    { title: "Visa guides and resources", links: staticPages.map((p) => ({ label: p.label, href: p.path })) },
     { title: "Student visa application guides", links: applicationCountries.map((c) => ({ label: `${c.name} student visa`, href: kindPath("student", c.slug) })) },
     { title: "Tourist visa application guides", links: [{ label: "All tourist visa guides", href: "/tourist-visa" }, ...applicationCountries.map((c) => ({ label: `${c.name} tourist visa`, href: kindPath("tourist", c.slug) }))] },
     {
