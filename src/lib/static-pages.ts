@@ -10,6 +10,9 @@ export const staticPages: { path: string; label: string; lastmod: string; priori
   { path: "/visa/visa-guide", label: "Visa guide", lastmod: "2026-12-26", priority: 0.95 },
   { path: "/visa/visa-guide/tourist/armenia", label: "Visa guide for Armenian tourists", lastmod: "2026-12-30", priority: 0.95 },
   { path: "/visa/visa-guide/tourist/albania", label: "Visa guide for Albanian tourists", lastmod: "2026-12-30", priority: 0.95 },
+  { path: "/visa/visa-guide/tourist/cyprus", label: "Visa guide for cyprus tourists", lastmod: "2026-12-30", priority: 0.95 },
+  //Study visa Pages
+  { path: "/visa/visa-guide/study/cyprus", label: "Visa guide for cyprus students", lastmod: "2026-12-30", priority: 0.95 },
   // { path: "/visa/next-page", label: "Next page", lastmod: "2027-01-05", priority: 0.95 },
 ];
 

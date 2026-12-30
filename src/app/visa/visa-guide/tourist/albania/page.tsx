@@ -11,59 +11,73 @@ const UPDATED = "2026-12-31";
 const OG = { url: `${SITE}/brand-kit/icons/og-default.jpg`, width: 1200, height: 630, alt: "Flyzan Holidays Albania visa guide" };
 const WA = "https://wa.me/8801631312524?text=" + encodeURIComponent("Hello Flyzan Holidays, I need help with an Albania tourist visa.");
 const TITLE = "Albania Tourist Visa from Dubai & Bangladesh | Flyzan";
-const DESC = "Albania tourist visa guide for Dubai, UAE and Bangladesh: visa-free exemptions, e-visa steps, documents, processing and travel tips.";
+const DESC = "Albania tourist visa from Dubai and Bangladesh: requirements, exemptions, e-visa steps, documents, fees and processing time. Checked December 2026.";
+const MFA = "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/";
+const EMBASSY = "https://ambasadat.gov.al/united-arab-emirates/en/embassy-services/";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESC,
-  keywords: ["Albania tourist visa", "Albania visa from Dubai", "Albania visa from Bangladesh", "Albania e-visa", "Albania visa requirements", "Albania visa for UAE residents"],
+  keywords: ["Albania tourist visa", "Albania visa from Dubai", "Albania visa from Bangladesh", "Albania e-visa", "Albania visa requirements", "Albania visa fees", "Albania visa documents", "Albania visa processing time", "Albania visa for UAE residents"],
   alternates: { canonical: URL_ },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
-  openGraph: { type: "article", url: URL_, title: TITLE, description: DESC, siteName: "Flyzan Holidays", locale: "en_US", publishedTime: PUBLISHED, modifiedTime: UPDATED, images: [OG] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: [OG.url] },
+  openGraph: { type: "article", url: URL_, title: TITLE, description: DESC, siteName: "Flyzan Holidays", locale: "en_US", publishedTime: PUBLISHED, modifiedTime: UPDATED, section: "Visa guides", images: [OG] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: [{ url: OG.url, alt: OG.alt }] },
 };
 
 type Block = { id: string; title: string; intro?: string; items: [string, string][] };
 
 const BLOCKS: Block[] = [
   { id: "who", title: "Who needs an Albania visa?", intro: "Your passport decides first. Certain visas and residence permits can remove the requirement.", items: [
-    ["Visa-free nationalities", "Nationals who can visit the Schengen Area visa-free can also enter Albania without a visa."],
-    ["Used multiple-entry Schengen visa", "Holders of a valid multiple-entry Schengen visa already used in the Schengen Area can enter visa-free."],
-    ["US or UK documents", "A valid, previously used multiple-entry US or UK visa, or residence permit, is also reported to qualify."],
-    ["Schengen residence permit", "A valid permit allows visa-free entry."],
-    ["UAE 10-year residence", "A 10-year UAE residence permit with at least one year left on entry qualifies."],
-    ["Everyone else", "Apply for a visa before travelling. Iranian nationals need a visa even with Schengen documents."],
+    ["Visa-free nationalities", "Nationals who can visit the Schengen Area visa-free can also enter Albania without a visa. Albania's own list includes some further countries."],
+    ["Used multiple-entry Schengen visa", "It must be valid and already used in a Schengen country."],
+    ["US, UK or EU visa", "A valid multiple-entry visa qualifies if it has been used in the issuing country."],
+    ["Residence permits", "Valid Schengen, EU, US or UK residence permits qualify, including electronic ones."],
+    ["UAE 10-year residence", "The permit needs at least one year of validity left on the day you enter Albania."],
+    ["EU-issued travel documents", "Certain alien, refugee, stateless and subsidiary protection travel documents issued by EU states also qualify."],
+    ["Iranian nationals", "The Schengen, EU, US and UK document exemptions do not apply. A visa is required."],
+    ["Everyone else", "Apply for a visa before travelling."],
   ] },
   { id: "albania-visa-from-bangladesh", title: "Albania visa from Bangladesh", intro: "Bangladeshi ordinary passport holders need a visa unless a document exemption applies.", items: [
+    ["Passport", "Valid at least 3 months beyond the expiry of the visa you request, with at least 2 blank pages."],
     ["Online first", "Start on e-visa.al, upload your documents and pay the fee shown there."],
-    ["Which mission", "Albania is reported to have no embassy in Bangladesh. Check on the portal which mission handles your file and whether an in-person visit is needed."],
-    ["Documents", "Passport, photo, bank statements, job or business proof, accommodation and return ticket."],
+    ["Which mission", "No Albanian embassy in Bangladesh is reported. Check on the portal which mission handles your file and whether you must attend in person."],
+    ["Financial evidence", "Recent bank statements that match your declared income. Explain any large recent deposits."],
+    ["Job or business", "Salary certificate and approved leave, or trade licence and tax records."],
+    ["Invitation", "If a host in Albania is receiving you, include their invitation."],
+    ["Visa fee", "We could not confirm a Bangladesh-specific or reciprocal fee from an official source. Check the portal before paying."],
   ] },
-  { id: "albania-visa-from-dubai", title: "Albania visa from Dubai and the UAE", intro: "An ordinary two or three year UAE residence visa does not give visa-free entry.", items: [
-    ["UAE Golden Visa", "A 10-year residence permit with a year or more remaining qualifies for visa-free entry."],
+  { id: "albania-visa-from-dubai", title: "Albania visa from Dubai and the UAE", intro: "An ordinary two or three year UAE residence visa does not give visa-free entry. Indian, Pakistani, Egyptian, Bangladeshi and other residents follow the rules for their own passport.", items: [
+    ["10-year UAE residence", "Often issued as a Golden Visa. With a year or more remaining, it qualifies. A shorter permit, including a 5-year one, does not."],
     ["Ordinary UAE residence", "You need a visa unless your passport or another visa or permit exempts you."],
-    ["Saudi and Qatari nationals", "A tourism exemption ran from 15 April to 31 December 2026. Check whether it has been renewed before travelling in 2027."],
-    ["Residents' documents", "Emirates ID, residence proof, salary certificate or NOC and UAE bank statements."],
+    ["Residents' documents", "Passport, Emirates ID, residence proof, salary certificate or NOC and UAE bank statements."],
+    ["Consular help", "Albanian Embassy, Villa 75, Al Ma'ani Street, Al Mushrif, Abu Dhabi. +971 2 658 2505, embassy.UAE@mfa.gov.al. Contact them before visiting."],
+    ["Saudi and Qatari nationals", "The tourism waiver was set from 15 April to 31 December 2026. We found no renewal for 2027, so check before booking."],
   ] },
   { id: "eligibility-examples", title: "Practical eligibility examples", intro: "Ask what passport you hold, then what visas and permits you carry.", items: [
     ["Bangladeshi with UAE 2-year residence", "A visa is needed."],
+    ["Pakistani with UAE 10-year residence", "Visa-free if at least one year remains on entry."],
     ["Indian with a used multiple-entry Schengen visa", "Visa-free entry can apply while the visa is valid."],
-    ["Unused Schengen visa", "It does not meet the previously used condition."],
-    ["Single-entry Schengen visa", "It does not meet the multiple-entry condition."],
+    ["Egyptian with a used multiple-entry US visa", "Visa-free entry can apply if it was used in the US."],
+    ["Unused Schengen, US or UK visa", "It does not meet the previously used condition."],
+    ["Single-entry visa", "It does not meet the multiple-entry condition."],
   ] },
-  { id: "types", title: "Albania visa types", intro: "", items: [
-    ["Type C short stay", "Up to 90 days within any 180 days. It may allow one, two or multiple entries."],
-    ["Type D long stay", "For longer purposes such as work, study or family reunion, usually followed by a residence permit."],
+  { id: "types", title: "Albania visa types", intro: "Tourists normally apply for Type C.", items: [
+    ["Type C short stay", "Up to 90 days in any 180 days, counted from first entry. One, two or multiple entries, with validity of up to 5 years."],
+    ["Type D long stay", "For stays over 90 days, such as work, study or family reunion, leading to a residence permit application."],
+    ["Using the 90/180 rule", "Days from earlier visits inside the 180-day period count towards your 90."],
     ["Tourist visa limits", "It does not give permission to work."],
   ] },
-  { id: "documents", title: "Albania tourist visa documents", intro: "", items: [
-    ["Passport", "Valid at least 3 months beyond your stay, with blank pages."],
+  { id: "documents", title: "Albania tourist visa documents", intro: "Use this to prepare. The portal checklist for your nationality is final.", items: [
+    ["Passport", "Valid at least 3 months beyond the visa expiry, with 2 blank pages."],
     ["Photo and passport scan", "Clear and in the format the portal requests."],
     ["Application form", "Completed online, matching your passport exactly."],
-    ["Accommodation", "Hotel booking or details of where you will stay."],
+    ["Accommodation", "Hotel booking or a host's details and invitation."],
     ["Funds", "Bank statements and income proof covering your stay and return."],
-    ["Travel plan", "Return or onward booking and itinerary."],
-    ["Occupation", "Employment letter, trade licence or enrolment letter."],
+    ["Travel plan", "Return or onward reservation and itinerary."],
+    ["Occupation", "Employment letter, leave approval, trade licence or enrolment letter."],
+    ["Travel history", "Previous visas and entry stamps, if you have them."],
+    ["Residence permit", "Your UAE or other residence proof if you apply from outside your home country."],
     ["Insurance", "Travel medical insurance covering your dates."],
   ] },
   { id: "apply", title: "How to apply for an Albania e-visa", intro: "", items: [
@@ -72,7 +86,8 @@ const BLOCKS: Block[] = [
     ["Complete the form", "Choose Type C and your purpose, then enter your details."],
     ["Upload and pay", "Add readable documents and pay only through the official channel."],
     ["Track and respond", "Watch for requests for more documents or an appointment."],
-    ["Check the decision", "Verify name, passport number, dates and entries before flying."],
+    ["Check the decision", "Verify name, passport number, dates and entries."],
+    ["Prepare to travel", "Carry a printed copy of the approval and your supporting documents."],
   ] },
   { id: "applicant-profiles", title: "Documents by applicant type", intro: "Helpful evidence. The portal checklist decides what is required.", items: [
     ["Salaried", "Salary certificate, approved leave and salary account statement."],
@@ -81,26 +96,30 @@ const BLOCKS: Block[] = [
     ["Student", "Enrolment letter and sponsor funds."],
     ["Family", "Marriage and birth certificates, and consent for a child travelling without both parents."],
   ] },
-  { id: "processing", title: "Processing time and when to apply", intro: "No processing time is guaranteed.", items: [
-    ["Plan ahead", "Start four to six weeks before travel, earlier for summer."],
-    ["Delays", "Holidays, peak season and extra document requests add time."],
+  { id: "processing", title: "Processing time and when to apply", intro: "We found no official guaranteed time. Unofficial sites quote anywhere from about 5 to 30 working days.", items: [
+    ["Plan ahead", "Start at least six weeks before travel, earlier for summer."],
+    ["Delays", "Holidays, peak season, verification checks and extra document requests add time."],
     ["Bookings", "Avoid non-refundable tickets until you have a decision."],
   ] },
-  { id: "cost", title: "Albania visa fees", intro: "Published third-party figures do not agree, so confirm the amount on the official portal.", items: [
-    ["Government fee", "Shown during your official application. Treat other quoted figures as estimates."],
+  { id: "cost", title: "Albania visa fees", intro: "Unofficial sites quote roughly €35 to €60. We could not verify any figure, including single, double or multiple-entry rates.", items: [
+    ["Government fee", "Pay the amount shown in your official application. It may differ by nationality."],
     ["Flyzan service fee", "Optional and separate. Ask for a written quote and refund terms."],
   ] },
-  { id: "mistakes", title: "Refusal risks and mistakes", intro: "", items: [
+  { id: "mistakes", title: "Refusal risks and mistakes", intro: "If refused, read the written reason and check the appeal or reapplication options stated with it.", items: [
     ["Assuming UAE residence is enough", "Only the 10-year permit gives the UAE-based exemption."],
+    ["Incomplete documents", "Upload every item on your checklist."],
     ["Mismatched details", "Names, dates and passport numbers must agree."],
     ["Unexplained funds", "Use genuine statements and explain large deposits."],
-    ["Unclear purpose", "Give a realistic itinerary and reasons to return."],
+    ["Unclear purpose", "Give a consistent itinerary and reasons to return."],
+    ["Hiding history", "Declare past refusals or immigration violations when asked."],
     ["Unofficial websites", "Apply on e-visa.al."],
   ] },
-  { id: "entry", title: "Arriving in Albania", intro: "Border officers make the final entry decision.", items: [
-    ["Carry", "Passport, visa or qualifying documents, return ticket, accommodation, funds and insurance."],
-    ["Exemption documents", "Carry the original passport containing the used visa, or your residence card."],
-    ["Leave in time", "Those entering on Schengen documents must leave at least 3 days before they expire."],
+  { id: "entry", title: "Arriving in Albania", intro: "A visa or exemption does not guarantee entry. Border officers decide.", items: [
+    ["Carry", "Passport, visa or qualifying documents, return ticket, accommodation and any host invitation."],
+    ["Proof of funds", "The indicative amount is ALL 5,000 per day for each adult and ALL 2,500 for each minor. A 7-day adult stay is ALL 35,000."],
+    ["Visa-free passport validity", "At least 3 months beyond your departure, and issued within the last 10 years."],
+    ["Exemption documents", "Carry the original used visa or residence permit."],
+    ["Leave in time", "If you enter on a Schengen, EU, US or UK document, leave at least 3 days before it expires."],
     ["Airport", "Most visitors arrive at Tirana International Airport."],
   ] },
   { id: "visa-vs-residence", title: "Tourist visa vs residence permit", intro: "", items: [
@@ -110,62 +129,78 @@ const BLOCKS: Block[] = [
   { id: "travel", title: "Places to visit in Albania", intro: "", items: [
     ["Tirana", "Skanderbeg Square, Bunk'Art and lively cafés."],
     ["Berat and Gjirokastër", "UNESCO-listed Ottoman-era towns."],
-    ["Saranda and Ksamil", "Beaches, with Butrint archaeological park nearby."],
+    ["Sarandë and Ksamil", "Southern beaches, with Butrint archaeological park nearby."],
+    ["Albanian Riviera", "Coastal stops such as Himarë and Dhërmi."],
+    ["Shkodër", "Lakeside city and gateway to the northern mountains."],
     ["Theth and Valbona", "Mountain villages and a well-known hiking route."],
   ] },
   { id: "itinerary", title: "Sample Albania itineraries", intro: "", items: [
-    ["4 days", "Tirana and Krujë, then Berat."],
-    ["7 days", "Add Gjirokastër, Saranda and Butrint."],
-    ["10 days", "Add Shkodër and the Albanian Alps in the warmer months."],
+    ["4 days", "Two days in Tirana and Krujë, two in Berat."],
+    ["7 days", "Tirana, Berat, Gjirokastër, then Sarandë and Butrint."],
+    ["10 days", "The 7-day route plus Shkodër and Theth in the warmer months."],
+    ["Where to stay", "Book coastal and mountain rooms early for summer."],
+    ["Getting between towns", "Buses and shared minibuses link most towns. A rental car helps on the coast."],
+    ["Budget", "Price flights, rooms, transport, food and insurance separately. Peak summer costs more."],
   ] },
   { id: "practical", title: "Practical travel tips", intro: "", items: [
     ["Money", "The currency is the lek (ALL). Carry cash outside larger cities."],
+    ["Language", "Albanian. English is common in tourist areas."],
     ["Power", "230 V with two-pin sockets."],
     ["Emergency", "Dial 112."],
     ["Best time", "May to June and September are pleasant. July and August are busy."],
   ] },
   { id: "verification", title: "How this guide was verified", intro: "Last checked: 31 December 2026. Prepared by Flyzan Holidays.", items: [
-    ["Official source", "The Schengen, UAE 10-year and Saudi or Qatar exemptions follow the e-visa.al notice."],
-    ["Secondary sources", "US and UK document exemptions and mission coverage need confirmation."],
-    ["Not confirmed", "Current fee and processing time."],
+    ["Official sources", "Exemptions, visa types, passport validity and funds follow the Ministry for Europe and Foreign Affairs visa regime page."],
+    ["Not confirmed", "Visa fees, processing time, extensions and which mission serves Bangladesh."],
   ] },
 ];
 
 const FAQS: [string, string][] = [
   ["Do Bangladeshi citizens need an Albania visa?", "Yes, unless a qualifying visa or residence permit exempts them."],
-  ["Can I visit Albania from Dubai without a visa?", "Only if your nationality is exempt or you hold a qualifying visa or permit, such as a 10-year UAE residence."],
+  ["How can I apply for an Albania visa from Bangladesh?", "Register on e-visa.al, choose Type C, upload your documents and pay through the official channel. Follow any instruction to attend a mission."],
+  ["Can I apply for an Albania visa from Dubai?", "UAE residents who need a visa can start on e-visa.al. The Albanian Embassy in Abu Dhabi can answer consular questions."],
+  ["Can all UAE residents visit Albania without a visa?", "No. It depends on your passport and on what visas or permits you hold."],
   ["Does a 2-year UAE residence visa work?", "No, not on its own."],
-  ["Does a UAE Golden Visa allow visa-free entry?", "Yes, a 10-year permit with at least one year remaining."],
-  ["Can I enter with a Schengen visa?", "Yes, if it is valid, multiple-entry and previously used."],
-  ["How long can I stay on a Type C visa?", "Up to 90 days within 180, subject to the visa's validity and conditions."],
-  ["How much is the Albania visa fee?", "Confirm it on the official portal, as published figures differ."],
-  ["How long does processing take?", "It varies. Apply several weeks before travel."],
-  ["Is there an Albanian embassy in Bangladesh?", "None is reported. Check mission coverage on the official portal."],
-  ["Can I work on a tourist visa?", "No."],
+  ["What is the 10-year UAE residence exemption?", "Holders of a 10-year UAE residence permit with at least one year remaining on entry need no visa."],
+  ["Can I enter with a Schengen visa?", "Yes, if it is valid, multiple-entry and previously used in a Schengen country."],
+  ["Can I visit Albania with a US or UK visa?", "Yes, if it is a valid multiple-entry visa already used in the issuing country. Iranian nationals are excluded."],
+  ["How much is the Albania visa fee for Bangladeshis?", "We could not verify an official figure. Confirm it on e-visa.al."],
+  ["How much money should I show?", "The indicative border amount is ALL 5,000 per adult per day and ALL 2,500 per minor. It is not a guarantee of visa approval."],
+  ["How long does processing take?", "It varies and is not guaranteed. Apply at least six weeks before travel."],
+  ["What is the difference between Type C and Type D?", "Type C covers up to 90 days in 180. Type D is for longer stays leading to a residence permit."],
+  ["Can I extend my tourist stay?", "Do not assume so. Ask the Albanian authorities well before your permitted stay ends."],
+  ["Can I travel with my family?", "Yes. Each traveller needs their own passport and either a visa or an exemption, including children."],
   ["Is Albania part of the Schengen Area?", "No. An Albanian visa does not let you enter Schengen countries."],
-  ["Is travel insurance needed?", "Check the portal checklist. It is strongly advisable."],
-  ["Should I book flights before applying?", "Use a flexible booking until you have a decision."],
-  ["Can I reapply after a refusal?", "Generally yes, after fixing the reasons given."],
-  ["Is approval guaranteed?", "No. Only Albanian authorities decide."],
+  ["Is travel insurance needed?", "It is not in the Ministry's list of border documents. Check your portal checklist. Buying it is advisable."],
+  ["Can I reapply after a refusal?", "Check the refusal notice. A new application should fix the reasons given."],
+  ["Does an approved e-visa guarantee entry?", "No. Border officers make the final decision."],
 ];
 
 const ORG = { "@id": `${SITE}/#organization` };
+
+const SOURCES = [
+  ["Albania e-Visa portal", "https://e-visa.al"],
+  ["Official exemption notice", "https://e-visa.al/apply"],
+  ["Ministry visa regime", MFA],
+  ["Visa regime by country", "https://punetejashtme.gov.al/en/informacione-mbi-regjimin-e-vizave-te-shtetasve-te-huaj/"],
+  ["Albanian Embassy in the UAE", EMBASSY],
+];
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     { "@type": "WebPage", "@id": `${URL_}#webpage`, url: URL_, name: TITLE, description: DESC, inLanguage: "en", datePublished: PUBLISHED, dateModified: UPDATED, isPartOf: { "@id": `${SITE}/#website` }, breadcrumb: { "@id": `${URL_}#breadcrumb` } },
     { "@type": "BreadcrumbList", "@id": `${URL_}#breadcrumb`, itemListElement: [["Home", SITE], ["Visa", `${SITE}/visa`], ["Visa Guide", `${SITE}/visa/visa-guide`], ["Albania Tourist Visa", URL_]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) },
-    { "@type": "Article", "@id": `${URL_}#article`, headline: "Albania Tourist Visa from Dubai and Bangladesh", description: DESC, inLanguage: "en", image: [OG.url], datePublished: PUBLISHED, dateModified: UPDATED, mainEntityOfPage: { "@id": `${URL_}#webpage` }, author: ORG, publisher: ORG },
+    { "@type": "Article", "@id": `${URL_}#article`, headline: "Albania Tourist Visa from Dubai and Bangladesh", description: DESC, inLanguage: "en", image: [OG.url], datePublished: PUBLISHED, dateModified: UPDATED, mainEntityOfPage: { "@id": `${URL_}#webpage` }, author: ORG, publisher: ORG, about: { "@type": "Country", name: "Albania" }, citation: SOURCES.map(([, href]) => href) },
     { "@type": "FAQPage", "@id": `${URL_}#faqpage`, mainEntity: FAQS.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) },
   ],
 };
 
 // Contextual references shown under the matching section
 const NOTES: Record<string, [string, string][]> = {
-  who: [["https://e-visa.al/apply", "Official exemption notice"]],
+  who: [[MFA, "Official visa regime"]],
   "albania-visa-from-bangladesh": [["/visa/from-bangladesh", "Flyzan visa help from Bangladesh"]],
-  "albania-visa-from-dubai": [["/visa/from-dubai", "Flyzan visa help from Dubai"]],
+  "albania-visa-from-dubai": [["/visa/from-dubai", "Flyzan visa help from Dubai"], [EMBASSY, "Albanian Embassy in the UAE"]],
   apply: [["https://e-visa.al", "Apply on e-visa.al"], ["/visa/visa-guide", "General visa application guide"]],
   cost: [["/contact", "Ask for a written service quote"]],
   itinerary: [["/tours/international", "International tour packages"], ["/flights/international", "International flights"]],
@@ -183,14 +218,7 @@ const ROUTES = [
   ["Visa-free nationality", "Eligible passports", "Usually up to 90 days in 180"],
   ["Document exemption", "Qualifying visa or residence permit", "Up to 90 days, limited by document validity"],
   ["Type C visa", "Visa-required travellers", "Up to 90 days in 180"],
-  ["Type D visa", "Work, study or family purposes", "Long stay"],
-];
-
-const SOURCES = [
-  ["Albania e-Visa portal", "https://e-visa.al"],
-  ["Official exemption notice", "https://e-visa.al/apply"],
-  ["Ministry visa regime", "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/"],
-  ["Ministry visa application", "https://punetejashtme.gov.al/en/aplikim-per-vize/"],
+  ["Type D visa", "Work, study or family purposes", "Over 90 days"],
 ];
 
 const TOC = [["routes", "Entry options compared"], ...BLOCKS.map((b) => [b.id, b.title]), ["sources", "Official sources"], ["faq", "FAQs"]];
@@ -223,7 +251,7 @@ export default function AlbaniaTouristVisaPage() {
             <a href="#apply" className={btnPrimary}>See the steps <ArrowRight className="size-4" aria-hidden="true" /></a>
             <a href={WA} target="_blank" rel="noopener noreferrer" className={btnWhatsapp}><MessageCircle className="size-5" aria-hidden="true" /> WhatsApp us</a>
           </div>
-          <p className="mt-6 text-sm text-muted">By Flyzan Holidays · Updated and checked <time dateTime={UPDATED}>31 December 2026</time> · 9 min read</p>
+          <p className="mt-6 text-sm text-muted">By Flyzan Holidays · Updated and checked <time dateTime={UPDATED}>31 December 2026</time> · 11 min read</p>
         </div>
       </section>
 
@@ -271,7 +299,7 @@ export default function AlbaniaTouristVisaPage() {
                     {b.items.map(([t, d], i) => (
                       <li key={t} className={`${card} flex gap-4`}>
                         <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-brand font-semibold text-brand-fg">{i + 1}</span>
-                        <div><h3 className="font-semibold text-fg">{t.replace(/^\d+\. /, "")}</h3><p className="mt-1 text-sm leading-relaxed text-muted">{d}</p></div>
+                        <div><h3 className="font-semibold text-fg">{t}</h3><p className="mt-1 text-sm leading-relaxed text-muted">{d}</p></div>
                       </li>
                     ))}
                   </ol>
